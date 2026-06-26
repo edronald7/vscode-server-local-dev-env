@@ -1,0 +1,6 @@
+# Secretos: nunca subir el .env real
+.env
+
+# Datos persistentes del contenedor
+config/
+workspace/

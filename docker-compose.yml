@@ -1,0 +1,17 @@
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: code-server
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-America/Lima}
+      - PASSWORD=${PASSWORD}                 # contraseña de acceso a la UI
+      - SUDO_PASSWORD=${SUDO_PASSWORD}       # contraseña sudo dentro del contenedor
+      - DEFAULT_WORKSPACE=/config/workspace  # carpeta abierta al iniciar
+    volumes:
+      - ./config:/config                     # ajustes, extensiones y estado
+      - ./workspace:/config/workspace        # tu código (persistente)
+    ports:
+      - "${PORT:-8443}:8443"
+    restart: unless-stopped
